@@ -1,0 +1,48 @@
+import { test, expect } from '@playwright/test'
+
+test('Portuguese portfolio loads and switches to English and dark mode', async({page})=>{
+  const errors:string[]=[]; page.on('pageerror',e=>errors.push(e.message))
+  await page.goto('/')
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Tecnologia que resolve desafios reais.')
+  await expect(page.getByRole('link',{name:'Google Play'}).first()).toHaveAttribute('href',/id=rio.gm.flor_de_maria/)
+  await expect(page.locator('.game-card')).toHaveCount(2)
+  await expect(page.locator('img').first()).toHaveJSProperty('complete',true)
+  await page.getByRole('button',{name:'Alternar tema'}).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+  await page.getByRole('link',{name:'English version'}).click()
+  await expect(page.locator('html')).toHaveAttribute('lang','en')
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Technology that solves real challenges.')
+  expect(errors).toEqual([])
+})
+
+test('logic circuit can be completed, then reset',async({page})=>{
+  await page.goto('/')
+  const moves=['Baixo','Baixo','Baixo','Direita','Direita','Baixo','Direita','Direita']
+  for(const name of moves) await page.getByRole('button',{name,exact:true}).click()
+  await expect(page.getByText('Circuito concluído!')).toBeVisible()
+  await page.getByRole('button',{name:'Reiniciar circuito'}).click()
+  await expect(page.locator('.game-card').first().locator('.game-status strong')).toHaveText('0')
+})
+
+test('memory starts, flips two cards, counts attempts and resets', async({page})=>{
+  await page.goto('/')
+  await page.getByRole('button',{name:'Iniciar jogo'}).click()
+  await expect(page.locator('.memory-cell')).toHaveCount(12)
+  await page.getByRole('button',{name:'Carta 1',exact:true}).click()
+  await expect(page.locator('.memory-cell.flipped')).toHaveCount(1)
+  await page.getByRole('button',{name:'Carta 2',exact:true}).click()
+  await expect(page.getByText('Tentativas 1')).toBeVisible()
+  await page.getByRole('button',{name:'Reiniciar memória'}).click()
+  await expect(page.getByText('Tentativas 0')).toBeVisible()
+  await expect(page.locator('.memory-cell.flipped')).toHaveCount(0)
+})
+
+test('mobile has no horizontal overflow and hero/references are visible',async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/')
+  await expect(page.getByRole('heading',{level:1})).toBeVisible()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await expect(page.getByRole('heading',{name:'Developer Lab'})).toBeVisible()
+  await page.getByRole('link',{name:'English version'}).click()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+})
