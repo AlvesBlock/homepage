@@ -21,16 +21,16 @@ export default function Portfolio({locale}: {locale: Locale}) {
     <header className="site-header">
       <div className="header-inner">
         <a href={locale === 'pt' ? '/' : '/en/'} className="brand" aria-label="Carlos Alves"><span className="wordmark">ca<span>.</span></span><span className="brand-name">Carlos Alves</span></a>
-        <nav aria-label={t('Navegação principal','Main navigation')} className="nav">{nav.map(([href,label])=><a key={href} href={href}>{label}</a>)}</nav>
+        <nav aria-label={t('Navegação principal','Main navigation')} className="nav">{nav.map(([href,label])=><a key={href} href={href}>{label}</a>)}<a className="mobile-contact" href="#contact">{t('Contato','Contact')}</a></nav>
         <div className="header-actions"><ThemeControl locale={locale}/><a className="language" href={locale === 'pt' ? '/en/' : '/'} lang={locale === 'pt' ? 'en' : 'pt-BR'} aria-label={t('English version','Versão em português')}><Globe2 size={16}/>{t('EN','PT')}</a><a href="#contact" className="button button-small">{t('Contato','Contact')} <ArrowUpRight size={15}/></a></div>
       </div>
     </header>
     <main id="main">
       <section className="hero shell" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <div className="hero-kicker"><span className="status-dot"/>{t('Analista de sistemas · Engenharia de software','Systems analyst · Software engineering')}</div>
-          <h1 id="hero-title">{t('Tecnologia que resolve','Technology that solves')} <em>{t('desafios reais.','real challenges.')}</em></h1>
           <p className="hero-name">Carlos Henrique Alves</p>
+          <div className="hero-kicker">{t('Analista de sistemas · Engenharia de software','Systems analyst · Software engineering')}</div>
+          <h1 id="hero-title">{t('Tecnologia que resolve','Technology that solves')} <em>{t('desafios reais.','real challenges.')}</em></h1>
           <p className="hero-description">{t('Desenvolvo e modernizo sistemas corporativos, aplicações mobile e produtos digitais. Conecto engenharia de software, dados, IA e segurança para transformar necessidades complexas em soluções robustas.', 'I develop and modernize enterprise systems, mobile apps and digital products. I bring software engineering, data, AI and security together to turn complex needs into robust solutions.')}</p>
           <div className="hero-actions"><a className="button" href="#work">{t('Explorar projetos','Explore projects')} <ArrowRight size={18}/></a><External className="button button-secondary" href={links.linkedin}><Linkedin size={18}/> LinkedIn</External></div>
           <div className="hero-meta"><MapPin size={16}/>{t('Rio de Janeiro, Brasil','Rio de Janeiro, Brazil')}<span className="meta-separator"/><a href={links.github} target="_blank" rel="noopener noreferrer"><Github size={17}/> GitHub <ArrowUpRight size={13}/></a></div>
@@ -45,13 +45,13 @@ export default function Portfolio({locale}: {locale: Locale}) {
         <SectionHeading locale={locale} label={['Portfólio','Portfolio']} title={['Projetos selecionados','Selected work']} text={['Produtos próprios, experiências institucionais e pesquisa aplicada.','Independent products, institutional experience and applied research.']}/>
         <div className="feature-project">
           <div className="feature-copy">
-            <span className="project-type"><span/> {t('Produto independente','Independent product')}</span>
+            <div className="feature-intro"><span className="project-type"><span/> {t('Produto independente','Independent product')}</span>
             <h3>Connect City</h3>
-            <p className="feature-lead">{t('Uma visão integrada para cidades conectadas.','An integrated vision for connected cities.')}</p>
-            <p>{t('Produto autoral de alcance macro, concebido de forma independente para integrar gestão urbana, informação geográfica, chamados, aplicações web e mobile. Identidade e conceito próprios.', 'An original, independently conceived city-scale product integrating urban management, geospatial information, service requests, web and mobile applications. An independent concept and visual identity.')}</p>
+            <p className="feature-lead">{t('Uma visão integrada para cidades conectadas.','An integrated vision for connected cities.')}</p></div>
+            <div className="feature-body"><p>{t('Produto autoral de alcance macro, concebido de forma independente para integrar gestão urbana, informação geográfica, chamados, aplicações web e mobile. Identidade e conceito próprios.', 'An original, independently conceived city-scale product integrating urban management, geospatial information, service requests, web and mobile applications. An independent concept and visual identity.')}</p>
             <div className="tags"><span>Smart Cities</span><span>GIS</span><span>Web & Mobile</span><span>Geofencing</span></div>
             <p className="fine-print">{t('Demonstração ilustrativa — nenhum dado operacional real.','Illustrative demonstration — no real operational data.')}</p>
-            <details className="project-details"><summary>{t('Sobre o produto','About the product')}<ArrowDown size={15}/></summary><p>{t('O produto explora formas independentes de organizar informação geográfica e digitalizar fluxos urbanos em escala mais ampla. A demonstração pública será disponibilizada após revisão de segurança e HTTPS.', 'The product independently explores how to organize geospatial information and digitize urban workflows at a broader scale. A public demo will be made available after security and HTTPS review.')}</p></details>
+            <details className="project-details"><summary>{t('Sobre o produto','About the product')}<ArrowDown size={15}/></summary><p>{t('O produto explora formas independentes de organizar informação geográfica e digitalizar fluxos urbanos em escala mais ampla. A demonstração pública será disponibilizada após revisão de segurança e HTTPS.', 'The product independently explores how to organize geospatial information and digitize urban workflows at a broader scale. A public demo will be made available after security and HTTPS review.')}</p></details></div>
           </div>
           <div className="project-art" role="img" aria-label={t('Representação conceitual de uma plataforma de mapas e gestão urbana','Conceptual representation of an urban management map platform')}>
             <div className="art-top"><span><span className="art-logo">C</span> Connect City</span><span className="art-demo">DEMO</span></div>

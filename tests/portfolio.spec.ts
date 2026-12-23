@@ -46,3 +46,22 @@ test('mobile has no horizontal overflow and hero/references are visible',async({
   await page.getByRole('link',{name:'English version'}).click()
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
+
+test('responsive layouts remain readable in both languages and both themes', async({page})=>{
+  for(const path of ['/','/en/']){
+    await page.goto(path)
+    for(const width of [320,390,768,1024,1440]){
+      await page.setViewportSize({width,height:900})
+      for(const theme of ['light','dark']){
+        await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme)
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth), `${path} ${width}px ${theme}`).toBeLessThanOrEqual(width)
+        await expect(page.getByRole('heading',{level:1})).toBeVisible()
+        await expect(page.locator('.portrait-frame img')).toBeVisible()
+        const headerContact=page.locator('.header-actions .button-small')
+        const mobileContact=page.locator('.mobile-contact')
+        if(width<=820){await expect(mobileContact).toBeVisible();await expect(headerContact).toBeHidden()}
+        else{await expect(headerContact).toBeVisible();await expect(mobileContact).toBeHidden()}
+      }
+    }
+  }
+})
