@@ -14,3 +14,6 @@ Tokens semânticos em `app/globals.css` para cor, superfícies, tipografia, raio
 
 ## Revisão
 Rodar `npm run validate`, `npm run test:e2e` após o build e revisar a prévia Netlify. Não constitui certificação formal de acessibilidade; testar leitores de tela e contraste de todos os estados antes de requisitos específicos de conformidade.
+
+### Identidade da aba (produção)
+Favicon original `ca.` em azul profundo, com PNG 64×64 e Apple Touch Icon 180×180; o parâmetro de versão do favicon evita cache da imagem anterior. Nome da aba completo e localizado (PT/EN), compartilhamento e identidade do aplicativo.

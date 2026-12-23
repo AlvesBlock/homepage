@@ -4,6 +4,9 @@ test('Portuguese portfolio loads and switches to English and dark mode', async({
   const errors:string[]=[]; page.on('pageerror',e=>errors.push(e.message))
   await page.goto('/')
   await expect(page.getByRole('heading',{level:1})).toHaveText('Tecnologia que resolve desafios reais.')
+  await expect(page).toHaveTitle('Carlos Henrique Alves | Engenharia de Software')
+  await expect(page.locator('link[rel=icon]')).toHaveAttribute('href','/favicon.png?v=2')
+  expect((await page.request.get('/favicon.png?v=2')).ok()).toBe(true)
   await expect(page.getByRole('link',{name:'Google Play'}).first()).toHaveAttribute('href',/id=rio.gm.flor_de_maria/)
   await expect(page.locator('.game-card')).toHaveCount(2)
   await expect(page.locator('img').first()).toHaveJSProperty('complete',true)
@@ -12,6 +15,7 @@ test('Portuguese portfolio loads and switches to English and dark mode', async({
   await page.getByRole('link',{name:'English version'}).click()
   await expect(page.locator('html')).toHaveAttribute('lang','en')
   await expect(page.getByRole('heading',{level:1})).toHaveText('Technology that solves real challenges.')
+  await expect(page).toHaveTitle('Carlos Henrique Alves | Software Engineering')
   expect(errors).toEqual([])
 })
 
